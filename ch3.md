@@ -10,3 +10,17 @@ In high coherence we need to separate related and unrelated behaviors. If we wan
 So we want to find boundaries within our problem domain that help ensure that
 related behavior is in one place, and that communicate with other boundaries as
 loosely as possible.
+
+
+Modules and Services
+By thinking clearly about what models should be shared, and not sharing our internal
+representations, we avoid one of the potential pitfalls that can result in tight coupling
+(the opposite of what we want). We have also identified a boundary within our
+domain where all like-minded business capabilities should live, giving us the high
+cohesion we want. These bounded contexts, then, lend themselves extremely well to
+being compositional boundaries.we have the option of using modules within a process
+boundary to keep related code together and attempt to reduce the coupling to other
+modules in the system. When you’re starting out on a new codebase, this is probably
+a good place to begin. So once you have found your bounded contexts in your
+domain, make sure they are modeled within your codebase as modules, with shared
+and hidden models
