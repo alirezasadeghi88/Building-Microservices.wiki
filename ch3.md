@@ -24,3 +24,23 @@ modules in the system. When you’re starting out on a new codebase, this is pro
 a good place to begin. So once you have found your bounded contexts in your
 domain, make sure they are modeled within your codebase as modules, with shared
 and hidden models
+
+The Technical Boundary
+It can be useful to look at what can go wrong when services are modeled incorrectly.The team, and system, had grown. Originally one person’s vision, the system had taken on more and more features, and more and more users. Eventually, the organi
+zation decided to increase the capacity of the team by having a new group of develop
+ers based in Brazil take on some of the work. The system got split up, with the front
+half of the application being essentially statelessThe back half of the system was simply a remote proce
+dure call (RPC) interface over a data store. Essentially, imagine you’d taken a
+repository layer in your codebase and made this a separate service.Changes frequently had to be made to both services. Both services spoke in terms of
+low-level, RPC-style method calls, which were overly brittle  The service interface was also very chatty too, resulting in performance
+issues. This resulted in the need for elaborate RPC-batching mechanisms. I called this
+onion architecture, as it had lots of layers and made me cry when we had to cut
+through it.
+Now on the face of it, the idea of splitting the previously monolithic system along
+geographical/organizational lines makes perfect sense  Here, however, rather than taking a vertical, business-focused slice through the
+stack, the team picked what was previously an in-process API and made a horizontal
+slice.
+Making decisions to model service boundaries along technical seams isn’t always
+wrong. I have certainly seen this make lots of sense when an organization is looking
+to achieve certain performance objectives, for example. However, it should be your
+secondary driver for finding these seams, not your primary one.
