@@ -51,3 +51,16 @@ right.
 at the door of any distributed system. Microservices, however, tend to achieve these
 benefits to a greater degree primarily due to how far they take the concepts behind
 distributed systems and service-oriented architecture.
+
+---
+
+## Technology Heterogeneity
+
+- With a system composed of multiple, collaborating services, we can decide to use dif
+ferent technologies inside each one. This allows us to pick the right tool for each job,
+rather than having to select a more standardized, one-size-fits-all approach that often
+ends up being the lowest common denominator.
+If one part of our system needs to improve its performance, we might decide to use a
+different technology stack that is better able to achieve the performance levels
+required. We may also decide that how we store our data needs to change for different
+parts of our system. 
