@@ -63,4 +63,12 @@ ends up being the lowest common denominator.
 If one part of our system needs to improve its performance, we might decide to use a
 different technology stack that is better able to achieve the performance levels
 required. We may also decide that how we store our data needs to change for different
-parts of our system. 
+parts of our system. With microservices, we are also able to adopt technology more quickly, and under
+stand how new advancements may help us. One of the biggest barriers to trying out
+and adopting new technology is the risks associated with it. With a monolithic appli
+cation, if I want to try a new programming language, database, or framework, any
+change will impact a large amount of my system. With a system consisting of multiple
+services, I have multiple new places in which to try out a new piece of technology. I
+can pick a service that is perhaps lowest risk and use the technology there, knowing
+that I can limit any potential negative impact. Many organizations find this ability to
+more quickly absorb new technologies to be a real advantage for them.
