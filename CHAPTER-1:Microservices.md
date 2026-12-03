@@ -22,3 +22,32 @@ about microservices.
 Microservices take this same approach to independent services. We focus our service
 boundaries on business boundaries, making it obvious where code lives for a given
 piece of functionality. 
+
+---
+
+## Autonomous
+
+- Our microservice is a separate entity. It might be deployed as an isolated service on a
+platform as a service (PAAS), or it might be its own operating system process. We try
+to avoid packing multiple services onto the same machine, although the definition of
+machine in today’s world is pretty hazy! As we’ll discuss later, although this isolation
+can add some overhead, the resulting simplicity makes our distributed system much
+easier to reason about, and newer technologies are able to mitigate many of the chal
+lenges associated with this form of deployment.
+All communication between the services themselves are via network calls, to enforce
+separation between the services and avoid the perils of tight coupling.
+These services need to be able to change independently of each other, and be
+deployed by themselves without requiring consumers to change.
+Our service exposes an application programming interface (API), and collaborating
+services communicate with us via those APIs.
+To do decoupling well, you’ll need to model your services right and get the APIs
+right.
+
+---
+
+## Key Benefits
+
+- The benefits of microservices are many and varied. Many of these benefits can be laid
+at the door of any distributed system. Microservices, however, tend to achieve these
+benefits to a greater degree primarily due to how far they take the concepts behind
+distributed systems and service-oriented architecture.
