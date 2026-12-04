@@ -72,3 +72,67 @@ services, I have multiple new places in which to try out a new piece of technolo
 can pick a service that is perhaps lowest risk and use the technology there, knowing
 that I can limit any potential negative impact. Many organizations find this ability to
 more quickly absorb new technologies to be a real advantage for them.
+
+---
+
+## Resilience
+
+- A key concept in resilience engineering is the bulkhead. If one component of a system
+fails, but that failure doesn’t cascade, you can isolate the problem and the rest of the
+system can carry on working. Service boundaries become your obvious bulkheads. In
+a monolithic service, if the service fails, everything stops working. With a monolithic
+system, we can run on multiple machines to reduce our chance of failure, but with
+microservices, we can build systems that handle the total failure of services and
+degrade functionality accordingly.To ensure our microservice systems can properly
+embrace this improved resilience, we need to understand the new sources of failure
+that distributed systems have to deal with. Networks can and will fail, as will
+machines. We need to know how to handle this, and what impact (if any) it should
+have on the end user of our software.
+
+---
+
+## Scaling
+
+- With a large, monolithic service, we have to scale everything together. One small part
+of our overall system is constrained in performance, but if that behavior is locked up
+in a giant monolithic application, we have to handle scaling everything as a piece.
+With smaller services, we can just scale those services that need scaling, allowing us
+to run other parts of the system on smaller
+
+---
+
+## Ease of Deployment
+
+- A one-line change to a million-line-long monolithic application requires the whole
+application to be deployed in order to release the change. That could be a large
+impact, high-risk deployment. In practice, large-impact, high-risk deployments end
+up happening infrequently due to understandable fear. Unfortunately, this means that
+our changes build up and build up between releases, until the new version of our
+application hitting production has masses of changes. And the bigger the delta
+between releases, the higher the risk that we’ll get something wrong!
+With microservices, we can make a change to a single service and deploy it independ
+ently of the rest of the system. This allows us to get our code deployed faster. If a
+problem does occur, it can be isolated quickly to an individual service, making fast
+rollback easy to achieve.
+
+---
+
+## Organizational Alignment
+
+- Microservices allow us to better align our architecture to our organization, helping us
+minimize the number of people working on any one codebase to hit the sweet spot of
+team size and productivity. We can also shift ownership of services between teams to
+try to keep people working on one service colocated.
+
+---
+
+## Composability
+
+- One of the key promises of distributed systems and service-oriented architectures is
+that we open up opportunities for reuse of functionality. With microservices, we
+allow for our functionality to be consumed in different ways for different purposes.
+With microservices, think of us opening up seams in our system that are addressable
+by outside parties. As circumstances change, we can build things in different ways.
+With a monolithic application, I often have one coarse-grained seam that can be used
+from the outside. If I want to break that up to get something more useful, I’ll need a
+hammer! 
