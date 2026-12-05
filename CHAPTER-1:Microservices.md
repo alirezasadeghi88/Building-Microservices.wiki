@@ -156,3 +156,11 @@ pletely separate operating system process. Communication between these services
 occurs via calls across a network rather than method calls within a process boundary.
 SOA emerged as an approach to combat the challenges of the large monolithic appli
 cations. It is an approach that aims to promote the reusability of software;
+
+---
+
+## Other Decompositional Techniques
+
+- many of the advantages of a microservice-based architec
+ture come from its granular nature and the fact that it gives you many more choices
+as to how to solve problems.
