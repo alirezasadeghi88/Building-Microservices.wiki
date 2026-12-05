@@ -179,3 +179,14 @@ Next, unless you’re using dynamically linked libraries, you cannot deploy a ne
 library without redeploying the entire process, so your ability to deploy changes in
 isolation is reduced. And perhaps the kicker is that you lack the obvious seams
 around which to erect architectural safety measures to ensure system resiliency.
+
+---
+
+## Modules
+
+- Some languages provide their own modular decomposition techniques that go
+beyond simple libraries. They allow some lifecycle management of the modules, such
+that they can be deployed into a running process, allowing you to make changes
+without taking the whole process down.
+The Open Source Gateway Initiative (OSGI) is worth calling out as one technology
+specific approach to modular decomposition. 
