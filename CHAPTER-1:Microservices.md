@@ -136,3 +136,16 @@ by outside parties. As circumstances change, we can build things in different wa
 With a monolithic application, I often have one coarse-grained seam that can be used
 from the outside. If I want to break that up to get something more useful, I’ll need a
 hammer! 
+
+---
+
+## Optimizing for Replaceability
+
+- Teams using microservice approaches are comfortable with completely rewriting
+services when required, and just killing a service when it is no longer needed. When a
+codebase is just a few hundred lines long, it is difficult for people to become emotion
+ally attached to it, and the cost of replacing it is pretty small.
+
+---
+
+## 
