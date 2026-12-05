@@ -164,3 +164,18 @@ cations. It is an approach that aims to promote the reusability of software;
 - many of the advantages of a microservice-based architec
 ture come from its granular nature and the fact that it gives you many more choices
 as to how to solve problems.
+
+---
+
+## Shared Libraries
+
+- Libraries give you a way to share functionality between teams and services.
+Teams can organize themselves around these libraries, and the libraries themselves
+can be reused. But there are some drawbacks.
+First, you lose true technology heterogeneity. The library typically has to be in the
+same language, or at the very least run on the same platform. Second, the ease with
+which you can scale parts of your system independently from each other is curtailed.
+Next, unless you’re using dynamically linked libraries, you cannot deploy a new
+library without redeploying the entire process, so your ability to deploy changes in
+isolation is reduced. And perhaps the kicker is that you lack the obvious seams
+around which to erect architectural safety measures to ensure system resiliency.
