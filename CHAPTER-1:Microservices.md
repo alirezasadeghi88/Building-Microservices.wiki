@@ -148,4 +148,11 @@ ally attached to it, and the cost of replacing it is pretty small.
 
 ---
 
-## 
+## What About Service-Oriented Architecture?
+
+- Service-oriented architecture (SOA) is a design approach where multiple services col
+laborate to provide some end set of capabilities. A service here typically means a com
+pletely separate operating system process. Communication between these services
+occurs via calls across a network rather than method calls within a process boundary.
+SOA emerged as an approach to combat the challenges of the large monolithic appli
+cations. It is an approach that aims to promote the reusability of software;
