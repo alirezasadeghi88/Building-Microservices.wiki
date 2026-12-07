@@ -62,3 +62,57 @@ those ideas. For a small enough group, perhaps a single team, combining principl
 and practices might be OK. However, for larger organizations, where the technology
 and working practices may differ, you may want a different set of practices in differ
 ent places, as long as they both map to a common set of principles.
+
+---
+
+## The Required Standard
+
+- When you’re working through your practices and thinking about the trade-offs you
+need to make, one of the core balances to find is how much variability to allow in
+your system. One of the key ways to identify what should be constant from service to
+service is to define what a well-behaved, good service looks like.
+
+---
+
+## Monitoring
+
+- It is essential that we are able to draw up coherent, cross-service views of our system
+health. This has to be a system-wide view, not a service-specific view.
+ knowing the health of an individual service is useful, but often only
+when you’re trying to diagnose a wider problem or understand a larger trend.
+
+---
+
+## Interfaces
+
+- Picking a small number of defined interface technologies helps integrate new con
+sumers. Having one standard is a good number.
+
+---
+
+## Architectural Safety
+
+- We cannot afford for one badly behaved service to ruin the party for everyone. We
+have to ensure that our services shield themselves accordingly from unhealthy, down
+stream calls. The more services we have that do not properly handle the potential fail
+ure of downstream calls, the more fragile our systems will be. This means you will
+probably want to mandate as a minimum that each downstream service gets its own
+connection pool, and you may even go as far as to say that each also uses a circuit
+breaker.
+
+---
+
+## Governance Through Code
+
+- Getting together and agreeing on how things can be done is a good idea. But spend
+ing time making sure people are following these guidelines is less fun, as is placing a
+burden on developers to implement all these standard things you expect each service
+to do.
+
+---
+
+## Exemplars
+Written documentation is good, and useful.Ideally, these should be real-world services you have that get things right, rather than
+isolated services that are just implemented to be perfect examples. By ensuring your
+exemplars are actually being used, you ensure that all the principles you have actually
+make sense.
