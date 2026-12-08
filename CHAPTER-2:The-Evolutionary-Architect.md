@@ -116,3 +116,50 @@ Written documentation is good, and useful.Ideally, these should be real-world se
 isolated services that are just implemented to be perfect examples. By ensuring your
 exemplars are actually being used, you ensure that all the principles you have actually
 make sense.
+
+---
+
+## Tailored Service Template
+
+- Dropwizard and Karyon are two open source, JVM-based microcontainers. They
+work in similar ways, pulling together a set of libraries to provide features like health
+checking, serving HTTP, or exposing metrics.Of course, if you embraced multiple disparate technology stacks, you’d need a match
+ing service template for each. This may be a way you subtly constrain language
+choices in your teams, though. If the in-house service template supports only Java,
+then people may be discouraged from picking alternative stacks if they have to do lots
+more work themselves.The risk
+of a service getting newly implemented fault tolerance wrong is high if it could
+impact more of the system.
+
+---
+
+## Technical Debt
+
+- We are often put in situations where we cannot follow through to the letter on our
+technical vision. Often, we need to make a choice to cut a few corners to get some
+urgent features out.When we accrue technical debt, just like debt in the
+real world it has an ongoing cost, and is something we want to pay down.
+The architect’s job is to look at the bigger picture, and understand this balance. Hav
+ing some view as to the level of debt, and where to get involved, is important.
+Depending on your organization, you might be able to provide gentle guidance, but
+have the teams themselves decide how to track and pay down the debt.
+
+---
+
+## Exception Handling
+
+- So our principles and practices guide how our systems should be built. But what hap
+pens when our system deviates from this? Sometimes we make a decision that is just
+an exception to the rule. In these cases, it might be worth capturing such a decision in
+a log somewhere for future reference. If enough exceptions are found, it may eventu
+ally make sense to change the principle or practice to reflect a new understanding of
+the world.
+
+---
+
+## Governance and Leading from the Center
+
+- Governance ensures that enterprise objectives are achieved by evaluating stakeholder
+needs, conditions and options; setting direction through prioritisation and decision
+making; and monitoring performance, compliance and progress against agreed-on
+direction and objectives.
