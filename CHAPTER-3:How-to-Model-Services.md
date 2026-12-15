@@ -31,3 +31,33 @@ and deploying lots of services at once is risky—both of which we want to avoid
 So we want to find boundaries within our problem domain that help ensure that
 related behavior is in one place, and that communicate with other boundaries as
 loosely as possible.
+
+## The Bounded Context
+
+- bounded context. The idea is that any given domain consists of multiple bounded contexts, and
+residing within each are things (Eric uses the word model a lot, which is probably bet
+ter than things) that do not need to be communicated outside as well as things that
+are shared externally with other bounded contexts.Each bounded context has an
+explicit interface, where it decides what models to share with other contexts.
+Another definition of bounded contexts I like is “a specific responsibility enforced by
+explicit boundaries.”
+
+## Shared and Hidden Models
+
+- For MusicCorp, we can then consider the finance department and the warehouse to
+be two separate bounded contexts. They both have an explicit interface to the outside
+world (in terms of inventory reports, pay slips, etc.), and they have details that only
+they need to know about (forklift trucks, calculators).
+Now the finance department doesn’t need to know about the detailed inner workings
+of the warehouse. It does need to know some things
+
+## Modules and Services
+
+- By thinking clearly about what models should be shared, and not sharing our internal
+representations, we avoid one of the potential pitfalls that can result in tight coupling
+(the opposite of what we want). We have also identified a boundary within our
+domain where all like-minded business capabilities should live, giving us the high
+cohesion we want. These bounded contexts, then, lend themselves extremely well to
+being compositional boundaries.we have the option of using modules within a process
+boundary to keep related code together and attempt to reduce the coupling to other
+modules in the system.
