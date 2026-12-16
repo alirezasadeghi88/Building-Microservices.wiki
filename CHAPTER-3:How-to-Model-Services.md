@@ -61,3 +61,35 @@ cohesion we want. These bounded contexts, then, lend themselves extremely well t
 being compositional boundaries.we have the option of using modules within a process
 boundary to keep related code together and attempt to reduce the coupling to other
 modules in the system.
+
+## Premature Decomposition
+
+- Although there was some code reuse very early on between the SnapCI and Go-CD
+projects, in the end SnapCI turned out to be a completely new codebase. Nonetheless,
+the previous experience of the team in the domain of CD tooling emboldened them
+to move more quickly in identifying boundaries, and building their system as a set of
+microservices.
+
+## Business Capabilities
+
+- When you start to think about the bounded contexts that exist in your organization,
+you should be thinking not in terms of data that is shared, but about the capabilities
+those contexts provide the rest of the domain. 
+
+## Turtles All the Way Down
+
+- At the start, you will probably identify a number of coarse-grained bounded contexts.
+But these bounded contexts can in turn contain further bounded contexts.
+Sometimes, you will decide it makes more sense for the higher-level bounded context
+to not be explicitly modeled as a service boundary,so rather than a
+single warehouse boundary, you might instead split out inventory, order fulfillment,
+and goods receiving.
+
+## Communication in Terms of Business Concepts
+
+- The changes we implement to our system are often about changes the business wants
+to make to how the system behaves. We are changing functionality—capabilities—
+that are exposed to our customers. If our systems are decomposed along the bounded
+contexts that represent our domain, the changes we want to make are more likely to
+be isolated to one, single microservice boundary. This reduces the number of places
+we need to make a change, and allows us to deploy that change quickly.
