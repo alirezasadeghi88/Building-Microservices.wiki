@@ -25,3 +25,12 @@ vices. It is also why I think it is very important to ensure that you keep the A
 for communication between microservices technology-agnostic. This means avoiding
 integration technology that dictates what technology stacks we can use to implement
 our microservices.
+
+## Make Your Service Simple for Consumers
+
+- We want to make it easy for consumers to use our service. Having a beautifully fac
+tored microservice doesn’t count for much if the cost of using it as a consumer is sky
+high! So let’s think about what makes it easy for consumers to use our wonderful new
+service. Ideally, we’d like to allow our clients full freedom in their technology choice,
+but on the other hand, providing a client library can ease adoption. Often, however,
+such libraries are incompatible with other things we want to achieve. 
