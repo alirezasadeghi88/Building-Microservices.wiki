@@ -93,3 +93,13 @@ that are exposed to our customers. If our systems are decomposed along the bound
 contexts that represent our domain, the changes we want to make are more likely to
 be isolated to one, single microservice boundary. This reduces the number of places
 we need to make a change, and allows us to deploy that change quickly.
+
+## The Technical Boundary
+
+- It can be useful to look at what can go wrong when services are modeled incorrectly.
+A while back, a few colleagues and I were working with a client in California, helping
+the company adopt some cleaner code practices and move more toward automated
+testing. We’d started with some of the low-hanging fruit, such as service decomposi
+tion, when we noticed something much more worrying. I can’t go into too much
+detail as to what the application did, but it was a public-facing application with a
+large, global customer base.
