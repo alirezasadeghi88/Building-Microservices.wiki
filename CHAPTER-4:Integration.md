@@ -54,3 +54,40 @@ ing out welcome emails. And when we change or delete a customer, other business
 processes might get triggered as well.
 So with that in mind, we should look at some different ways in which we might want
 to work with customers in our MusicCorp system.
+
+## The Shared Database
+
+- By far the most common form of integration that I or any of my colleagues see in the
+industry is database (DB) integration. In this world, if other services want informa
+tion from a service, they reach into the database. And if they want to change it, they
+reach into the database! This is really simple when you first think about it, and is
+probably the fastest form of integration to start with—which probably explains its
+popularity.
+First, we are allowing external parties to view and bind to internal implementation
+details. The data structures I store in the DB are fair game to all; they are shared in
+their entirety with all other parties with access to the database. If I decide to change
+my schema to better represent my data, or make my system easier to maintain, I can
+break my consumers. The DB is effectively a very large, shared API that is also quite
+brittle. If I want to change the logic associated with, say, how the helpdesk manages
+customers and this requires a change to the database, I have to be extremely careful
+that I don’t break parts of the schema used by other services. This situation normally
+results in requiring a large amount of regression testing.
+Second, my consumers are tied to a specific technology choice. Perhaps right now it
+makes sense to store customers in a relational database, so my consumers use an
+appropriate (potentially DB-specific) driver to talk to it. What if over time we realize
+we would be better off storing data in a nonrelational database? Can it make that
+decision? So consumers are intimately tied to the implementation of the customer
+service. As we discussed earlier, we really want to ensure that implementation detail is
+hidden from consumers to allow our service a level of autonomy in terms of how it
+changes its internals over time. Goodbye, loose coupling.
+
+## Synchronous Versus Asynchronous
+
+- Before we start diving into the specifics of different technology choices, we should
+discuss one of the most important decisions we can make in terms of how services
+collaborate. Should communication be synchronous or asynchronous? This funda
+mental choice inevitably guides us toward certain implementation detail.
+With synchronous communication, a call is made to a remote server, which blocks
+until the operation completes. With asynchronous communication, the caller doesn’t
+wait for the operation to complete before returning, and may not even care whether
+or not the operation completes at all.
