@@ -44,3 +44,13 @@ increases the cost of change—the exact result we are trying to avoid. It also 
 are less likely to want to make a change for fear of having to upgrade our consumers,
 which can lead to increased technical debt within the service. So any technology that
 pushes us to expose internal representation detail should be avoided.
+
+## Interfacing with Customers
+
+- Customer creation at first glance could be considered a simple set of CRUD opera
+tions, but for most systems it is more complex than that. Enrolling a new customer
+may need to kick off additional processes, like setting up financial payments or send
+ing out welcome emails. And when we change or delete a customer, other business
+processes might get triggered as well.
+So with that in mind, we should look at some different ways in which we might want
+to work with customers in our MusicCorp system.
