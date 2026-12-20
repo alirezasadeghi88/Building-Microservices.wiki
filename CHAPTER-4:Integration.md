@@ -34,3 +34,13 @@ high! So let’s think about what makes it easy for consumers to use our wonderf
 service. Ideally, we’d like to allow our clients full freedom in their technology choice,
 but on the other hand, providing a client library can ease adoption. Often, however,
 such libraries are incompatible with other things we want to achieve. 
+
+## Hide Internal Implementation Detail
+
+- We don’t want our consumers to be bound to our internal implementation. This leads
+to increased coupling. This means that if we want to change something inside our
+microservice, we can break our consumers by requiring them to also change. That
+increases the cost of change—the exact result we are trying to avoid. It also means we
+are less likely to want to make a change for fear of having to upgrade our consumers,
+which can lead to increased technical debt within the service. So any technology that
+pushes us to expose internal representation detail should be avoided.
