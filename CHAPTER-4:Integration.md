@@ -91,3 +91,22 @@ With synchronous communication, a call is made to a remote server, which blocks
 until the operation completes. With asynchronous communication, the caller doesn’t
 wait for the operation to complete before returning, and may not even care whether
 or not the operation completes at all.
+
+## Synchronous Versus Asynchronous
+
+- With synchronous communication, a call is made to a remote server, which blocks
+until the operation completes. With asynchronous communication, the caller doesn’t
+wait for the operation to complete before returning, and may not even care whether
+or not the operation completes at all.Synchronous communication can be easier to reason about. We know when things
+have completed successfully or not. Asynchronous communication can be very useful
+for long-running jobs, where keeping a connection open for a long period of time
+between the client and server is impractical. It also works very well when you need
+low latency, where blocking a call while waiting for the result can slow things down.
+Due to the nature of mobile networks and devices, firing off requests and assuming
+things have worked (unless told otherwise) can ensure that the UI remains responsive
+even if the network is highly laggy. On the flipside, the technology to handle asyn
+chronous communication can be a bit more involved, as we’ll discuss shortly.
+These two different modes of communication can enable two different idiomatic
+styles of collaboration: request/response or event-based. With request/response, a cli
+ent initiates a request and waits for the response. This model clearly aligns well to
+synchronous communication, but can work for asynchronous communication too.
