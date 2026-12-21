@@ -124,3 +124,24 @@ we could follow. With orchestration, we rely on a central brain to guide and dri
 process, much like the conductor in an orchestra. With choreography, we inform
 each part of the system of its job, and let it work out the details, like dancers all find
 ing their way and reacting to others around them in a ballet.
+
+## Remote Procedure Calls
+
+- Remote procedure call refers to the technique of making a local call and having it exe
+cute on a remote service somewhere. There are a number of different types of RPC
+technology out there. Some of this technology relies on having an interface definition
+(SOAP, Thrift, protocol buffers). The use of a separate interface definition can make it
+easier to generate client and server stubs for different technology stacks, so, for exam
+ple, I could have a Java server exposing a SOAP interface, and a .NET client generated
+from the Web Service Definition Language (WSDL) definition of the interface. Other
+technology, like Java RMI, calls for a tighter coupling between the client and server,
+requiring that both use the same underlying technology but avoid the need for a
+shared interface definition. All these technologies, however, have the same, core char
+acteristic in that they make a local call look like a remote call.
+Many of these technologies are binary in nature, like Java RMI, Thrift, or protocol
+buffers, while SOAP uses XML for its message formats. Some implementations are
+tied to a specific networking protocol (like SOAP, which makes nominal use of
+HTTP), whereas others might allow you to use different types of networking proto
+cols, which themselves can provide additional features. For example, TCP offers
+guarantees about delivery, whereas UDP doesn’t but has a much lower overhead. This
+can allow you to use different networking technology for different use cases.
