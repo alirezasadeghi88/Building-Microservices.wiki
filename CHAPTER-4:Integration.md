@@ -145,3 +145,14 @@ HTTP), whereas others might allow you to use different types of networking proto
 cols, which themselves can provide additional features. For example, TCP offers
 guarantees about delivery, whereas UDP doesn’t but has a much lower overhead. This
 can allow you to use different networking technology for different use cases.
+
+## Technology Coupling
+
+- Some RPC mechanisms, like Java RMI, are heavily tied to a specific platform, which
+can limit which technology can be used in the client and server. Thrift and protocol
+buffers have an impressive amount of support for alternative languages, which can
+reduce this downside somewhat, but be aware that sometimes RPC technology comes
+with restrictions on interoperability.
+In a way, this technology coupling can be a form of exposing internal technical imple
+mentation details. For example, the use of RMI ties not only the client to the JVM,
+but the server too.
