@@ -110,3 +110,17 @@ These two different modes of communication can enable two different idiomatic
 styles of collaboration: request/response or event-based. With request/response, a cli
 ent initiates a request and waits for the response. This model clearly aligns well to
 synchronous communication, but can work for asynchronous communication too.
+
+## Orchestration Versus Choreography
+
+- As we start to model more and more complex logic, we have to deal with the problem
+of managing business processes that stretch across the boundary of individual serv
+ices. And with microservices, we’ll hit this limit sooner than usual. Let’s take an
+example from MusicCorp, and look at what happens when we create a customer:
+1. A new record is created in the loyalty points bank for the customer.
+2. Our postal system sends out a welcome pack.
+3. We send a welcome email to the customer.When it comes to actually implementing this flow, there are two styles of architecture
+we could follow. With orchestration, we rely on a central brain to guide and drive the
+process, much like the conductor in an orchestra. With choreography, we inform
+each part of the system of its job, and let it work out the details, like dancers all find
+ing their way and reacting to others around them in a ballet.
