@@ -156,3 +156,17 @@ with restrictions on interoperability.
 In a way, this technology coupling can be a form of exposing internal technical imple
 mentation details. For example, the use of RMI ties not only the client to the JVM,
 but the server too.
+
+## Local Calls Are Not Like Remote Calls
+
+- The core idea of RPC is to hide the complexity of a remote call. Many implementa
+tions of RPC, though, hide too much. The drive in some forms of RPC to make
+remote method calls look like local method calls hides the fact that these two things
+are very different. I can make large numbers of local, in-process calls without worry
+ing overly about the performance. With RPC, though, the cost of marshalling and un
+marshalling payloads can be significant, not to mention the time taken to send things
+over the network. This means you need to think differently about API design for
+remote interfaces versus local interfaces. Just taking a local API and trying to make it
+a service boundary without any more thought is likely to get you in trouble. In some
+of the worst examples, developers may be using remote calls without knowing it if the
+abstraction is overly opaque.
