@@ -170,3 +170,11 @@ remote interfaces versus local interfaces. Just taking a local API and trying to
 a service boundary without any more thought is likely to get you in trouble. In some
 of the worst examples, developers may be using remote calls without knowing it if the
 abstraction is overly opaque.
+
+## Brittleness
+
+- Some of the most popular implementations of RPC can lead to some nasty forms of
+brittleness, Java’s RMI being a very good example. Let’s consider a very simple Java
+interface that we have decided to make a remote API for our customer service.
+ declares the methods we are going to expose remotely. Java RMI then
+generates the client and server stubs for our method.
