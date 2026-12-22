@@ -178,3 +178,23 @@ brittleness, Java’s RMI being a very good example. Let’s consider a very sim
 interface that we have decided to make a remote API for our customer service.
  declares the methods we are going to expose remotely. Java RMI then
 generates the client and server stubs for our method.
+
+## Is RPC Terrible?
+
+- Despite its shortcomings, I wouldn’t go so far as to call RPC terrible. Some of the
+common implementations that I have encountered can lead to the sorts of problems I
+have outlined here. Due to the challenges of using RMI, I would certainly give that
+technology a wide berth. Many operations fall quite nicely into the RPC-based model,
+and more modern mechanisms like protocol buffers or Thrift mitigate some of sins of
+the past by avoiding the need for lock-step releases of client and server code.
+Just be aware of some of the potential pitfalls associated with RPC if you’re going to
+pick this model. Don’t abstract your remote calls to the point where the network is
+completely hidden, and ensure that you can evolve the server interface without hav
+ing to insist on lock-step upgrades for clients. Finding the right balance for your cli
+ent code is important, for example. Make sure your clients aren’t oblivious to the fact
+that a network call is going to be made. Client libraries are often used in the context
+of RPC, and if not structured right they can be problematic. We’ll talk more about
+them shortly.
+Compared to database integration, RPC is certainly an improvement when we think
+about options for request/response collaboration. But there’s another option to con
+sider.
